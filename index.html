@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe3d9" />
+    <meta
+      name="description"
+      content="Our Little Archives — kenangan perjalanan kuliah hingga hari kelulusan, dirangkai dalam sebuah buku arsip kecil." />
+    <meta
+      property="og:title"
+      content="Our Little Archives — Perjalanan yang Berharga" />
+    <meta
+      property="og:description"
+      content="Sebuah buku kenangan kecil dari bangku kuliah hingga hari kelulusan." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/images/our-little-archives.webp" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fdf8f2'/%3E%3Cpath d='M16 14h28a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H16V14z' fill='%23f7d8dc' stroke='%239b4859' stroke-width='2.5'/%3E%3Cpath d='M22 14v36' stroke='%239b4859' stroke-width='2.5'/%3E%3Ccircle cx='35' cy='31' r='6' fill='%23c96e7f'/%3E%3C/svg%3E" />
+
+    <title>Our Little Archives — Perjalanan yang Berharga</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/our-little-archives.webp"
+      type="image/webp" />
+
+    <!-- GSAP (UMD). Motion dimuat sebagai ES module dari js/app.js -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer></script>
+  </head>
+
+  <body>
+    <div class="desk-atmosphere" aria-hidden="true"></div>
+
+    <!-- Pengendali musik (latar krem solid agar multiply tetap menyatu) -->
+    <button
+      id="musicToggle"
+      class="music-widget"
+      type="button"
+      aria-label="Putar atau jeda musik"
+      aria-pressed="false"
+      title="Our Playlist">
+      <img
+        id="cassetteIcon"
+        src="assets/images/playlist.webp"
+        alt=""
+        width="34"
+        height="31"
+        class="blend-sticker tidy" />
+      <span id="musicStatus" class="music-label">Putar musik</span>
+    </button>
+    <audio id="bgmAudio" loop preload="none"></audio>
+
+    <!-- ============ STAGE 0: COVER ============ -->
+    <main id="coverStage" class="stage stage-cover active">
+      <div class="cover-wrapper">
+        <p class="cover-eyebrow" id="coverEyebrow">
+          Arsip Kenangan &middot; Edisi Kelulusan
+        </p>
+
+        <button
+          type="button"
+          class="book-cover-card"
+          id="openBookTrigger"
+          aria-label="Buka buku Our Little Archives">
+          <img
+            id="coverInside"
+            src="assets/images/scapbook.webp"
+            alt=""
+            aria-hidden="true"
+            width="1600"
+            height="1195"
+            class="cover-inside" />
+          <img
+            id="coverImg"
+            src="assets/images/our-little-archives.webp"
+            alt="Sampul buku scrapbook: Our Little Archives"
+            width="1600"
+            height="1195"
+            fetchpriority="high"
+            class="cover-img" />
+        </button>
+
+        <p class="tap-hint" id="tapHint">
+          Ketuk buku untuk membuka halaman pertama
+        </p>
+      </div>
+    </main>
+
+    <!-- ============ STAGE 1–21: BUKU TERBUKA ============ -->
+    <section
+      id="bookStage"
+      class="stage stage-book hidden"
+      aria-label="Isi buku arsip">
+      <header class="book-topbar" id="topbar">
+        <div class="topbar-left">
+          <button id="backToCoverBtn" class="archival-btn" type="button">
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Sampul</span>
+          </button>
+          <button
+            id="chapterDrawerBtn"
+            class="archival-btn archival-btn-accent"
+            type="button"
+            aria-expanded="false"
+            aria-controls="chapterDrawer">
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" />
+            </svg>
+            <span>Daftar Bab</span>
+          </button>
+        </div>
+
+        <div class="progress-wrapper">
+          <span id="pageIndicator" class="page-counter">01 / 21</span>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Laci bab -->
+      <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+      <div
+        id="chapterDrawer"
+        class="chapter-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Daftar bab"
+        hidden>
+        <div class="drawer-header">
+          <span class="drawer-heading">Daftar Isi</span>
+          <button
+            id="closeDrawerBtn"
+            class="drawer-close"
+            type="button"
+            aria-label="Tutup daftar bab">
+            <svg
+              class="ui-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="chapterList" class="chapter-list"></div>
+      </div>
+
+      <!--
+        PENTING untuk mix-blend-mode: tidak ada ancestor stiker yang memakai
+        transform / filter / opacity / z-index / perspective / contain.
+      -->
+      <div class="scrapbook-container" id="swipeArea">
+        <div class="scrapbook-spread" id="bookSpread">
+          <img
+            id="spreadBg"
+            src="assets/images/scapbook.webp"
+            alt=""
+            aria-hidden="true"
+            width="1600"
+            height="1195"
+            class="scrapbook-base-bg" />
+
+          <!-- Halaman kiri -->
+          <div class="page page-left">
+            <p id="graduationBanner" class="graduation-banner" hidden>
+              Happy Graduation
+            </p>
+
+            <button
+              type="button"
+              class="sticker-stage"
+              id="stickerStage"
+              aria-label="Ketuk ilustrasi kenangan">
+              <img
+                id="sceneImage"
+                src="assets/images/envelope-love.webp"
+                alt=""
+                width="960"
+                height="960"
+                class="scene-sticker blend-sticker tidy" />
+              <img
+                id="accentSticker"
+                src="assets/images/decorations-pink.webp"
+                alt=""
+                aria-hidden="true"
+                width="960"
+                height="960"
+                class="accent-sticker blend-sticker tidy" />
+            </button>
+
+            <p class="sticker-caption" id="sceneCaption"></p>
+          </div>
+
+          <!-- Halaman kanan -->
+          <div class="page page-right">
+            <div class="story-scroll" id="storyScroll">
+              <div class="story-content-wrap" id="storyTapArea">
+                <div class="story-header" id="storyHeader">
+                  <span id="sceneChapter" class="chapter-eyebrow">Prolog</span>
+                  <h1 id="sceneTitle" class="story-title">Judul cerita</h1>
+                </div>
+
+                <div id="sceneText" class="story-body" aria-live="polite"></div>
+
+                <div id="letterClosing" class="letter-closing" hidden>
+                  <button
+                    type="button"
+                    id="openBouquetBtn"
+                    class="bouquet-cta-btn">
+                    <span>Buka Buket Kelulusan</span>
+                    <svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="story-hint" id="storyHint"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="book-controls" aria-label="Navigasi halaman">
+        <button id="prevBtn" class="nav-btn" type="button" disabled>
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M19 12H5M11 18l-6-6 6-6" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+        <button id="nextBtn" class="nav-btn nav-btn-primary" type="button">
+          <span id="nextLabel">Selanjutnya</span>
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ============ FINALE: BUKET BUNGA KELULUSAN ============ -->
+    <section
+      id="bouquetFinale"
+      class="bouquet-finale"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="finaleTitle"
+      hidden>
+      <div class="finale-glow" aria-hidden="true"></div>
+      <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+      <div class="finale-stage">
+        <div class="finale-bouquet-shell">
+          <div class="finale-bouquet-shadow" aria-hidden="true"></div>
+          <button
+            type="button"
+            id="finaleBouquetBtn"
+            class="finale-bouquet-btn"
+            aria-label="Ketuk buket bunga untuk merayakan kelulusan">
+            <img
+              id="finaleBouquetImg"
+              src="assets/images/bouquet-finale.webp"
+              alt="Buket bunga mawar kelulusan dengan topi toga dan pita merah muda"
+              width="900"
+              height="900"
+              class="finale-bouquet-img" />
+          </button>
+        </div>
+
+        <div class="finale-card" id="finaleCard">
+          <p class="finale-kicker">Untuk Kelulusanmu</p>
+          <h2 id="finaleTitle" class="finale-title">Selamat Wisuda</h2>
+          <p class="finale-message">
+            Buket kecil ini sebagai tanda bangga atas setiap perjuangan yang
+            akhirnya mengantarkanmu sampai di titik ini. Ketuk buketnya untuk
+            menghujani kelopak bunga.
+          </p>
+          <div class="finale-actions">
+            <button type="button" id="closeFinaleBtn" class="archival-btn">
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M19 12H5M11 18l-6-6 6-6" />
+              </svg>
+              <span>Kembali ke Halaman</span>
+            </button>
+            <button
+              type="button"
+              id="replayPetalsBtn"
+              class="archival-btn archival-btn-accent">
+              Hujani Kelopak Lagi
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
