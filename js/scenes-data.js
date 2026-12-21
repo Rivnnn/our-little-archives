@@ -19,7 +19,7 @@ export const BOOK_CONFIG = {
       caption: "Lembar pertama dari cerita panjang kita",
       text: `Selamat datang di arsip kecil ini.
 
-Ini bukan sekadar kumpulan gambar atau tulisan biasa, melainkan potongan ingatan dari sebuah perjalanan panjang yang sangat berharga—dari hari pertama melangkah di bangku kuliah, hingga akhirnya tiba di titik kelulusan yang membanggakan.`,
+Ini bukan sekadar kumpulan gambar atau tulisan biasa, melainkan potongan ingatan dari sebuah perjalanan panjang yang sangat berharga dari hari pertama melangkah di bangku kuliah, hingga akhirnya tiba di titik kelulusan yang membanggakan.`,
       image: "assets/images/envelope-love.webp",
       accent: "assets/images/decorations-pink.webp",
       layout: "center",
@@ -29,9 +29,9 @@ Ini bukan sekadar kumpulan gambar atau tulisan biasa, melainkan potongan ingatan
       chapter: "Bab 01 • Awal Mula",
       title: "Pertemuan Pertama Waktu Maba",
       caption: "Kesan pertama yang sederhana tapi membekas",
-      text: `Disclaimer kecil: semua cerita di dalam buku ini ditulis murni dari sudut pandangku sendiri.
+      text: `Disclaimer kecil, semua cerita di dalam buku ini ditulis murni dari sudut pandangku sendiri.
 
-Waktu pertama kali bertemu di masa maba dulu, kita sama sekali belum saling kenal. Tapi entah kenapa, saat itu ada sesuatu yang berbeda pada dirimu—sesuatu yang sederhana, namun diam-diam meninggalkan perasaan hangat.`,
+Waktu pertama kali bertemu di masa maba dulu, kita sama sekali belum saling kenal. Tapi entah kenapa, saat itu ada sesuatu yang berbeda pada dirimu sesuatu yang sederhana, namun diam-diam meninggalkan perasaan hangat.`,
       image: "assets/images/maba.webp",
       accent: "assets/images/decorations-pink.webp",
       layout: "split",
